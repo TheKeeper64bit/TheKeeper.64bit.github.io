@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Jana! 💖🐾</title>
+  <meta name="description" content="A cute pink birthday page with cats, hearts, and sweet animations for Jana." />
+  <style>
+    :root{
+      --pink-1:#fff0f7;
+      --pink-2:#ffe2f0;
+      --pink-3:#ffc1dc;
+      --pink-4:#ff8fc2;
+      --ink:#3a2a30;
+      --white:#fff;
+      --shadow:0 10px 30px rgba(255, 105, 180, .25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% 10%, var(--pink-1), transparent),
+                  radial-gradient(1000px 700px at 80% 0%, var(--pink-2), transparent),
+                  linear-gradient(180deg, var(--pink-1), var(--pink-2));
+      overflow-x:hidden;
+    }
+
+    /* Floating subtle sparkles */
+    .sparkle{position:fixed; pointer-events:none; top:-10vh; opacity:.8; font-size:14px; color:#ffd5e8; animation: fall 14s linear infinite;}
+    @keyframes fall{to{transform:translateY(120vh) rotate(360deg); opacity:.95}}
+
+    /* Hearts confetti */
+    .heart{position:fixed; bottom:-12vh; pointer-events:none; font-size:24px; color:var(--pink-4); opacity:.95; animation: rise 10s linear forwards; filter:drop-shadow(0 4px 6px rgba(255,0,100,.15))}
+    @keyframes rise{to{transform:translateY(-120vh) rotate(360deg); opacity:.2}}
+
+    .wrap{min-height:100%; display:grid; place-items:center; padding:32px}
+
+    .card{
+      position:relative;
+      width:min(920px, 92vw);
+      padding:clamp(20px, 4vw, 40px);
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.40));
+      backdrop-filter: blur(10px) saturate(120%);
+      border:1px solid rgba(255,255,255,.6);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .ribbons::before, .ribbons::after{
+      content:""; position:absolute; inset:-40%;
+      background: conic-gradient(from 0deg, #ffd8ec, #ffe8f4, #ffd0e8, #ffe8f4, #ffd8ec);
+      filter: blur(40px) saturate(140%);
+      opacity:.35; animation: swirl 30s linear infinite;
+      pointer-events:none;
+    }
+    .ribbons::after{animation-direction: reverse; opacity:.25}
+    @keyframes swirl{to{transform:rotate(360deg)}}
+
+    .title{
+      text-align:center;
+      font-size: clamp(38px, 6vw, 64px);
+      line-height:1.05;
+      margin: 10px 0 6px;
+      font-weight:900;
+      letter-spacing:.5px;
+      color:#e43e8b;
+      text-shadow: 0 2px 0 rgba(255,255,255,.8), 0 8px 20px rgba(228,62,139,.25);
+    }
+    .subtitle{ text-align:center; font-size:clamp(18px,3.2vw,26px); margin:0 0 18px; color:#a13c6a }
+
+    .love-line{
+      display:flex; align-items:center; justify-content:center; gap:.6ch;
+      font-size:clamp(24px, 4.2vw, 40px); font-weight:800; color:#ff4fa1; margin: 6px 0 24px;
+    }
+
+    .typing{
+      --w: 48ch;
+      width: var(--w);
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ff7fbf;
+      animation: typing 6s steps(48, end), caret 800ms steps(1) infinite;
+      margin: 0 auto 8px;
+      font-size:clamp(16px,2.8vw,20px);
+      color:#b44d7b;
+      text-align:center;
+    }
+    @keyframes typing{from{width:0} to{width:var(--w)}}
+    @keyframes caret{50%{border-color: transparent}}
+
+    .btns{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin: 16px 0 6px}
+    .btn{
+      background:linear-gradient(180deg, #ffb4d6, #ff88c2);
+      border: none; color:#5a2540; font-weight:900;
+      padding:12px 18px; border-radius:14px; cursor:pointer; box-shadow: var(--shadow);
+      transition:.2s transform, .2s filter; letter-spacing:.4px
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(1px) scale(.98)}
+
+    .cats{display:flex; gap: clamp(12px, 3vw, 32px); align-items:flex-end; justify-content:center; flex-wrap:wrap; padding:18px 0 6px}
+    .cat{width:min(210px, 36vw); filter: drop-shadow(0 10px 18px rgba(58,42,48,.12)); animation:bob 4s ease-in-out infinite}
+    .cat:nth-child(2){animation-delay: .8s}
+    @keyframes bob{ 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-8px)} }
+
+    .footer-note{margin-top:14px; text-align:center; font-size:14px; color:#8d3b63}
+
+    /* Paw prints trail */
+    .paw{ position:fixed; font-size:22px; opacity:.9; transform:rotate(-10deg); animation:paw 6.5s ease-in forwards; pointer-events:none }
+    @keyframes paw{ to{ transform:translateY(-100vh) rotate(10deg); opacity:0 } }
+
+    /* Balloons */
+    .balloon{ position:fixed; bottom:-15vh; font-size:42px; animation: rise 13s linear forwards; pointer-events:none; }
+
+    /* Responsive niceties */
+    @media (max-width:480px){
+      .title{letter-spacing:.2px}
+      .typing{--w: 48ch}
+    }
+      .typing{--w: 30ch}
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle ambient sparkles -->
+  <div id="ambient"></div>
+
+  <div class="wrap">
+    <section class="card ribbons" aria-label="Birthday card">
+      <h1 class="title">Happy Birthday, Jana! 🎂💖</h1>
+      <p class="subtitle">Wishing you a day as sweet and sparkly as you are.</p>
+
+      <div class="love-line" aria-live="polite">
+        <span>💗</span><span>I</span><span>love</span><span>you</span><span>so</span><span>much</span><span>💗</span>
+      </div>
+
+      <p class="typing">I’m grateful for you today and every day. ✨</p>
+
+      <div class="btns">
+        <button class="btn" id="moreHearts">More hearts 💘</button>
+        <button class="btn" id="balloons">Release balloons 🎈</button>
+        <button class="btn" id="fullscreen">Fullscreen ✨</button>
+      </div>
+
+      <div class="cats" aria-hidden="true">
+        <!-- Cute Cat #1 (SVG) -->
+        <svg class="cat" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute cat">
+          <defs>
+            <linearGradient id="fur1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff7fb"/>
+              <stop offset="100%" stop-color="#ffe6f1"/>
+            </linearGradient>
+          </defs>
+          <!-- Tail -->
+          <g id="tail1" transform="translate(140 110)">
+            <path d="M0 0 C 24 -8, 24 20, 0 26" stroke="#a56886" stroke-width="7" stroke-linecap="round" fill="none">
+              <animateTransform attributeName="transform" type="rotate" values="10; -12; 10" dur="2.2s" repeatCount="indefinite"/>
+            </path>
+          </g>
+          <!-- Body -->
+          <ellipse cx="90" cy="120" rx="50" ry="40" fill="url(#fur1)" stroke="#c28aa6" stroke-width="3"/>
+          <!-- Head -->
+          <circle cx="75" cy="85" r="34" fill="url(#fur1)" stroke="#c28aa6" stroke-width="3"/>
+          <!-- Ears -->
+          <path d="M54 60 L68 48 L72 70 Z" fill="#ffd0e8" stroke="#c28aa6" stroke-width="3"/>
+          <path d="M92 60 L108 48 L104 70 Z" fill="#ffd0e8" stroke="#c28aa6" stroke-width="3"/>
+          <!-- Eyes group for blinking -->
+          <g transform="translate(0,0)">
+            <circle cx="64" cy="85" r="4" fill="#3a2a30">
+              <animate attributeName="r" values="4;1;4" dur="3.3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="86" cy="85" r="4" fill="#3a2a30">
+              <animate attributeName="r" values="4;1;4" dur="3.6s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+          <!-- Nose -->
+          <circle cx="75" cy="95" r="3" fill="#e26fa1"/>
+          <!-- Whiskers -->
+          <g stroke="#a56886" stroke-width="2" stroke-linecap="round">
+            <line x1="58" y1="95" x2="40" y2="92"/>
+            <line x1="58" y1="99" x2="40" y2="101"/>
+            <line x1="92" y1="95" x2="110" y2="92"/>
+            <line x1="92" y1="99" x2="110" y2="101"/>
+          </g>
+          <!-- Paws -->
+          <ellipse cx="65" cy="150" rx="10" ry="6" fill="#fff" stroke="#c28aa6" stroke-width="2"/>
+          <ellipse cx="95" cy="150" rx="10" ry="6" fill="#fff" stroke="#c28aa6" stroke-width="2"/>
+        </svg>
+
+        <!-- Cute Cat #2 (SVG mirrored) -->
+        <svg class="cat" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1)" role="img" aria-label="Cute cat">
+          <defs>
+            <linearGradient id="fur2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff7fb"/>
+              <stop offset="100%" stop-color="#ffe6f1"/>
+            </linearGradient>
+          </defs>
+          <g id="tail2" transform="translate(140 110)">
+            <path d="M0 0 C 24 -8, 24 20, 0 26" stroke="#a56886" stroke-width="7" stroke-linecap="round" fill="none">
+              <animateTransform attributeName="transform" type="rotate" values="-8; 12; -8" dur="2.4s" repeatCount="indefinite"/>
+            </path>
+          </g>
+          <ellipse cx="90" cy="120" rx="50" ry="40" fill="url(#fur2)" stroke="#c28aa6" stroke-width="3"/>
+          <circle cx="75" cy="85" r="34" fill="url(#fur2)" stroke="#c28aa6" stroke-width="3"/>
+          <path d="M54 60 L68 48 L72 70 Z" fill="#ffd0e8" stroke="#c28aa6" stroke-width="3"/>
+          <path d="M92 60 L108 48 L104 70 Z" fill="#ffd0e8" stroke="#c28aa6" stroke-width="3"/>
+          <g>
+            <circle cx="64" cy="85" r="4" fill="#3a2a30">
+              <animate attributeName="r" values="4;1;4" dur="3.1s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="86" cy="85" r="4" fill="#3a2a30">
+              <animate attributeName="r" values="4;1;4" dur="3.8s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+          <circle cx="75" cy="95" r="3" fill="#e26fa1"/>
+          <g stroke="#a56886" stroke-width="2" stroke-linecap="round">
+            <line x1="58" y1="95" x2="40" y2="92"/>
+            <line x1="58" y1="99" x2="40" y2="101"/>
+            <line x1="92" y1="95" x2="110" y2="92"/>
+            <line x1="92" y1="99" x2="110" y2="101"/>
+          </g>
+          <ellipse cx="65" cy="150" rx="10" ry="6" fill="#fff" stroke="#c28aa6" stroke-width="2"/>
+          <ellipse cx="95" cy="150" rx="10" ry="6" fill="#fff" stroke="#c28aa6" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <p class="footer-note">Среќен роденден, Јана — Те сакам бескрајно. 💞</p>
+    </section>
+  </div>
+
+  <script>
+    const ambient = document.getElementById('ambient');
+
+    // Ambient soft sparkles
+    for (let i=0;i<24;i++){
+      const s = document.createElement('div');
+      s.className='sparkle';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = (10 + Math.random()*12) + 'px';
+      s.style.animationDuration = (10 + Math.random()*10) + 's';
+      s.textContent = '✦';
+      ambient.appendChild(s);
+    }
+
+    function spawnHeart(x){
+      const h = document.createElement('div');
+      h.className='heart';
+      h.textContent = ['❤','💖','💗','💕'][Math.floor(Math.random()*4)];
+      h.style.left = (x ?? Math.random()*100) + 'vw';
+      h.style.fontSize = (18 + Math.random()*26) + 'px';
+      h.style.animationDuration = (7 + Math.random()*6) + 's';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 12000);
+    }
+
+    // Gentle stream of hearts
+    let heartTimer = setInterval(()=>spawnHeart(), 900);
+
+    // Paw print trail on first 8 clicks
+    let pawClicks = 0;
+    function pawTrail(cx){
+      for(let i=0;i<6;i++){
+        const p = document.createElement('div');
+        p.className='paw';
+        p.textContent = '🐾';
+        p.style.left = (cx + (Math.random()*120-60)) + 'px';
+        p.style.bottom = '-8vh';
+        p.style.fontSize = (18 + Math.random()*16) + 'px';
+        p.style.animationDuration = (4.5 + Math.random()*2.5) + 's';
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(), 7000);
+      }
+    }
+
+    document.getElementById('moreHearts').addEventListener('click', ()=>{
+      for(let i=0;i<14;i++) setTimeout(()=>spawnHeart(), i*120);
+      if(pawClicks<8){ pawTrail(innerWidth/2); pawClicks++; }
+    });
+
+    // Balloons (pink hearts rising)
+    document.getElementById('balloons').addEventListener('click', ()=>{
+      for(let i=0;i<12;i++){
+        const b = document.createElement('div');
+        b.className='balloon';
+        b.textContent='💝';
+        b.style.left = Math.random()*100 + 'vw';
+        b.style.animationDuration = (9 + Math.random()*5) + 's';
+        b.style.filter = 'drop-shadow(0 10px 16px rgba(255,105,180,.25))';
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(), 13000);
+      }
+    });
+
+    // Fullscreen
+    document.getElementById('fullscreen').addEventListener('click', ()=>{
+      const el = document.documentElement;
+      if(el.requestFullscreen){ el.requestFullscreen(); }
+    });
+
+    // Extra hearts on anywhere click
+    addEventListener('click', (e)=>{
+      for(let i=0;i<4;i++) setTimeout(()=>spawnHeart((e.clientX/window.innerWidth*100)+ (Math.random()*10-5)), i*120);
+      if(pawClicks<8){ pawTrail(e.clientX); pawClicks++; }
+    });
+  </script>
+</body>
+</html>
